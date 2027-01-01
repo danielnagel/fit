@@ -2,7 +2,7 @@
 # see build.context/build.dockerfile in docker-compose.yml.
 
 # ---- Build stage ---------------------------------------------------------
-FROM node:26-alpine AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 
 WORKDIR /app
 
@@ -25,7 +25,7 @@ FROM build AS dev
 CMD ["npm", "run", "dev"]
 
 # ---- Runtime stage (default target, pushed to GHCR by CI) ----------------
-FROM node:26-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 
 WORKDIR /app
 
